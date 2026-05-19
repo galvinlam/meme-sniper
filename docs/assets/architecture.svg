@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+  <title id="title">Meme Sniper Architecture</title>
+  <desc id="desc">Architecture diagram showing Solana market watchers feeding candidate stores, scoring workers, signal publishers, paper or live execution, and a dashboard.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#08111f"/>
+      <stop offset="52%" stop-color="#101827"/>
+      <stop offset="100%" stop-color="#081a17"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#172238"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0b3329"/>
+      <stop offset="100%" stop-color="#0f1f28"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M2 2 L10 6 L2 10 Z" fill="#34f5c5"/>
+    </marker>
+    <style>
+      .title { font: 800 34px Inter, Segoe UI, Arial, sans-serif; fill: #f8fafc; letter-spacing: -0.02em; }
+      .subtitle { font: 500 16px Inter, Segoe UI, Arial, sans-serif; fill: #9fb0c8; }
+      .lane { fill: rgba(255,255,255,0.035); stroke: rgba(148,163,184,0.22); stroke-width: 1; }
+      .lane-label { font: 800 12px Inter, Segoe UI, Arial, sans-serif; fill: #8ea3bf; letter-spacing: 0.16em; }
+      .box { fill: url(#card); stroke: rgba(148,163,184,0.35); stroke-width: 1.2; filter: url(#shadow); }
+      .hot { fill: url(#hot); stroke: #34f5c5; stroke-width: 1.4; filter: url(#shadow); }
+      .warn { fill: #22192c; stroke: #f97316; stroke-width: 1.2; filter: url(#shadow); }
+      .box-title { font: 800 18px Inter, Segoe UI, Arial, sans-serif; fill: #f8fafc; }
+      .box-body { font: 500 13px Inter, Segoe UI, Arial, sans-serif; fill: #a8b4c6; }
+      .line { fill: none; stroke: #34f5c5; stroke-width: 2.4; marker-end: url(#arrow); }
+      .muted-line { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 7 7; marker-end: url(#arrow); }
+      .tag { fill: rgba(52,245,197,0.12); stroke: rgba(52,245,197,0.45); stroke-width: 1; }
+      .tag-text { font: 800 11px Inter, Segoe UI, Arial, sans-serif; fill: #34f5c5; letter-spacing: 0.08em; }
+      .small { font: 500 11px Inter, Segoe UI, Arial, sans-serif; fill: #8291a8; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="720" rx="28" fill="url(#bg)"/>
+  <circle cx="980" cy="105" r="190" fill="#22c55e" opacity="0.08"/>
+  <circle cx="112" cy="642" r="210" fill="#0ea5e9" opacity="0.08"/>
+
+  <text x="56" y="70" class="title">Meme Sniper</text>
+  <text x="56" y="100" class="subtitle">Solana launch monitoring, candidate scoring, and trade-signal automation</text>
+
+  <rect x="44" y="132" width="252" height="515" rx="24" class="lane"/>
+  <rect x="324" y="132" width="472" height="515" rx="24" class="lane"/>
+  <rect x="824" y="132" width="252" height="515" rx="24" class="lane"/>
+  <text x="72" y="164" class="lane-label">Market Inputs</text>
+  <text x="352" y="164" class="lane-label">Decision Engine</text>
+  <text x="852" y="164" class="lane-label">Outputs</text>
+
+  <rect x="78" y="194" width="184" height="84" rx="18" class="box"/>
+  <text x="102" y="226" class="box-title">Launch Streams</text>
+  <text x="102" y="250" class="box-body">PumpPortal, PumpSwap,</text>
+  <text x="102" y="270" class="box-body">Raydium pool events</text>
+
+  <rect x="78" y="324" width="184" height="84" rx="18" class="box"/>
+  <text x="102" y="356" class="box-title">Market APIs</text>
+  <text x="102" y="380" class="box-body">DexScreener, Gecko,</text>
+  <text x="102" y="400" class="box-body">Helius, SOL price</text>
+
+  <rect x="78" y="454" width="184" height="84" rx="18" class="box"/>
+  <text x="102" y="486" class="box-title">Runtime Config</text>
+  <text x="102" y="510" class="box-body">Valkey overrides and</text>
+  <text x="102" y="530" class="box-body">safe feature gates</text>
+
+  <rect x="360" y="188" width="176" height="90" rx="18" class="box"/>
+  <text x="386" y="220" class="box-title">Watchers</text>
+  <text x="386" y="244" class="box-body">Normalize launch,</text>
+  <text x="386" y="264" class="box-body">swap, and migration data</text>
+
+  <rect x="584" y="188" width="176" height="90" rx="18" class="hot"/>
+  <text x="610" y="220" class="box-title">Candidate Store</text>
+  <text x="610" y="244" class="box-body">Tracks tokens across</text>
+  <text x="610" y="264" class="box-body">watchlist and hotlist</text>
+
+  <rect x="360" y="328" width="176" height="90" rx="18" class="hot"/>
+  <text x="386" y="360" class="box-title">Scoring Workers</text>
+  <text x="386" y="384" class="box-body">Liquidity, momentum,</text>
+  <text x="386" y="404" class="box-body">buyers, social checks</text>
+
+  <rect x="584" y="328" width="176" height="90" rx="18" class="hot"/>
+  <text x="610" y="360" class="box-title">Signal Gates</text>
+  <text x="610" y="384" class="box-body">Hard filters, quality,</text>
+  <text x="610" y="404" class="box-body">maturity, tradeability</text>
+
+  <rect x="360" y="500" width="176" height="90" rx="18" class="box"/>
+  <text x="386" y="532" class="box-title">Signal Quality</text>
+  <text x="386" y="556" class="box-body">Post-signal tracking</text>
+  <text x="386" y="576" class="box-body">and audit metrics</text>
+
+  <rect x="584" y="500" width="176" height="90" rx="18" class="warn"/>
+  <text x="610" y="532" class="box-title">Trade Publisher</text>
+  <text x="610" y="556" class="box-body">Publishes buy/sell</text>
+  <text x="610" y="576" class="box-body">signals for execution</text>
+
+  <rect x="858" y="196" width="184" height="84" rx="18" class="box"/>
+  <text x="882" y="228" class="box-title">Valkey State</text>
+  <text x="882" y="252" class="box-body">Candidates, signals,</text>
+  <text x="882" y="272" class="box-body">ledger, health</text>
+
+  <rect x="858" y="326" width="184" height="84" rx="18" class="hot"/>
+  <text x="882" y="358" class="box-title">Dashboard</text>
+  <text x="882" y="382" class="box-body">Positions, PnL,</text>
+  <text x="882" y="402" class="box-body">runtime controls</text>
+
+  <rect x="858" y="456" width="184" height="84" rx="18" class="warn"/>
+  <text x="882" y="488" class="box-title">Trading Bot</text>
+  <text x="882" y="512" class="box-body">Consumes signals and</text>
+  <text x="882" y="532" class="box-body">manages exits</text>
+
+  <path class="line" d="M262 236 H360"/>
+  <path class="line" d="M262 366 H312 C330 366 330 233 360 233"/>
+  <path class="muted-line" d="M262 496 H324 C344 496 344 373 360 373"/>
+  <path class="line" d="M536 233 H584"/>
+  <path class="line" d="M672 278 V328"/>
+  <path class="line" d="M536 373 H584"/>
+  <path class="line" d="M672 418 V500"/>
+  <path class="line" d="M536 545 H584"/>
+  <path class="line" d="M760 545 H810 C836 545 836 498 858 498"/>
+  <path class="line" d="M760 233 H810 C836 233 836 238 858 238"/>
+  <path class="line" d="M950 280 V326"/>
+  <path class="muted-line" d="M950 410 V456"/>
+
+  <rect x="340" y="616" width="130" height="30" rx="15" class="tag"/>
+  <text x="363" y="636" class="tag-text">STREAMING</text>
+  <rect x="488" y="616" width="146" height="30" rx="15" class="tag"/>
+  <text x="513" y="636" class="tag-text">RULE-GATED</text>
+  <rect x="652" y="616" width="156" height="30" rx="15" class="tag"/>
+  <text x="676" y="636" class="tag-text">INSPECTABLE</text>
+
+  <text x="56" y="684" class="small">The engine is built to observe first, score candidates, publish signals, and keep execution behind explicit runtime gates.</text>
+</svg>

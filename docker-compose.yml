@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  meme-hunter:
+    image: meme-sniper:latest
+    container_name: meme-sniper
+    env_file: .env
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - SE_VALKEY_HOST=localhost
+      - SE_VALKEY_PORT=6379
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"

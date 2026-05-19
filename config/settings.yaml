@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# MEME-HUNTER — Tunable Thresholds
+# All values here are DEFAULTS only. Any key can be overridden in Valkey at
+# runtime without restart: SET meme-hunter-v1:config:<key> <value>
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SOL Price Feed
+sol_price:
+  refresh_seconds: 60             # How often sol_price_worker refreshes SOL/USD
+
+# Watchlist — Pump.fun prescreening qualification gates
+watchlist:
+  virtual_liq_usd_min: 20000      # Minimum virtual liquidity (USD) to qualify
+  social_score_min: 50            # Minimum social score (0–100)
+  buy_pressure_ratio_min: 2.0     # Minimum buy/sell ratio (buys >= 2x sells)
+  unique_buyers_min: 8            # Minimum unique buyers in observation window
+  observation_seconds: 300        # How long to observe before scoring (5 min)
+  ttl_seconds: 1800               # Watchlist entry TTL — auto-expire after 30 min
+
+# Hotlist — post-Raydium observation window
+hotlist:
+  score_threshold: 0.75           # Minimum momentum score to fire a buy signal
+  window_max_cycles: 120          # Hard expiry: 120 cycles x 30s = 60 min
+  early_expiry_trend: -0.15       # Evict if trend drops below this over last 3 cycles
+  early_expiry_min_cycles: 6      # Minimum cycles before early eviction is considered
+
+# Momentum Scoring Weights — must sum to 1.0
+scoring_weights:
+  price_momentum: 0.35            # m5 price change (30% = full score)
+  buy_pressure: 0.30              # m5 buy/sell ratio
+  activity: 0.20                  # h1 total trade count
+  liquidity: 0.10                 # Liquidity USD (normalized to $100k)
+  volume: 0.05                    # m5 buy+sell count proxy
+
+# Pre-boost — watchlist prescore carried into hotlist
+pre_boost:
+  multiplier: 0.25                # pre_boost = prescore * multiplier
+  cap: 0.20                       # Maximum pre_boost allowed
+
+# DexScreener (primary market data provider)
+dexscreener:
+  batch_size: 30                  # Mints per API call (API limit ~30)
+  rate_limit_rpm: 300             # Global requests per minute
+  circuit_failure_threshold: 5
+  circuit_recovery_seconds: 30
+
+# Helius RPC
+helius:
+  rate_limit_rpm: 600             # Per API key RPM limit
+  circuit_failure_threshold: 5
+  circuit_recovery_seconds: 30
+
+# Jupiter (fallback market data provider)
+jupiter:
+  rate_limit_rpm: 60
+  circuit_failure_threshold: 5
+  circuit_recovery_seconds: 30
+
+# Workers
+workers:
+  hotlist_poll_seconds: 30        # Hotlist scoring loop interval
+  sol_price_poll_seconds: 60      # SOL price refresh interval
